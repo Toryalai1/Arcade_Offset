@@ -72,7 +72,7 @@ def create_db(options):
 
     for strfile, address in all_files:
         file = Path(strfile)
-        folders[str(file.parent)] = {}
+        folders[str(file.parent)] = {"tags": ["arcade_offset"]}
 
         if file.name == ".delme":
             continue
@@ -81,7 +81,8 @@ def create_db(options):
             "url": options['base_files_url'] + urllib.parse.quote(address),
             "delete": delete_list(strfile, delete_list_regex),
             "size": size('%s/%s' % (options['folder'], address)),
-            "hash": hash('%s/%s' % (options['folder'], address))
+            "hash": hash('%s/%s' % (options['folder'], address)),
+            "tags": ["arcade_offset"]
         }
 
         if strfile in ['MiSTer', 'menu.rbf']:
@@ -94,8 +95,6 @@ def create_db(options):
     NC='\033[0m'
 
     db["folders"] = folders
-    db["files_count"] = len(db["files"])
-    db["folders_count"] = len(db["folders"])
     db['header'] = [f'''{PRP}             __    _                      _          ___   __  __          _
 {PRP}            / /   / \   _ __ ___ __ _  __| | ___    / _ \ / _|/ _|___  ___| |_
 {PRP}           / /   / _ \ |  __/ __/ _  |/ _  |/ _ \  | | | | |_| |_/ __|/ _ \ __|
