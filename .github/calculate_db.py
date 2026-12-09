@@ -53,7 +53,7 @@ def create_db(options):
     with open(options['registry'], 'r') as f:
         all_files = [tuple(map(str.strip, line.split(':'))) for line in f.readlines()]
 
-    folders = {"_Arcade": {}, "_Arcade/_Arcade Offset": {}}
+    folders = {"_Arcade": {"tags": ["arcade", "arcade_offset"]}, "_Arcade/_Arcade Offset": {"tags": ["arcade", "arcade_offset"]}}
 
     db = {
         "db_id": options['db_id'],
@@ -72,7 +72,7 @@ def create_db(options):
 
     for strfile, address in all_files:
         file = Path(strfile)
-        folders[str(file.parent)] = {"tags": ["arcade_offset"]}
+        folders[str(file.parent)] = {"tags": ["arcade", "arcade_offset"]}
 
         if file.name == ".delme":
             continue
@@ -82,7 +82,7 @@ def create_db(options):
             "delete": delete_list(strfile, delete_list_regex),
             "size": size('%s/%s' % (options['folder'], address)),
             "hash": hash('%s/%s' % (options['folder'], address)),
-            "tags": ["arcade_offset"]
+            "tags": ["arcade", "arcade_offset"]
         }
 
         if strfile in ['MiSTer', 'menu.rbf']:
